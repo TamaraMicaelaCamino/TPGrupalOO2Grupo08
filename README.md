@@ -134,7 +134,7 @@ La API REST está documentada con Swagger. Con la aplicación levantada se acced
  
 Los controladores REST están en el paquete `controllers.api` y usan la ruta base `/api/v1`.
 
-### Detalle por responsable
+### Detalle por responsable (Tamara Camino)
 | Método | Endpoint | Descripción |
 |---|---|---|
 | POST | `/api/v1/festivales` | Qué hace el endpoint |
