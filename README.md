@@ -138,7 +138,7 @@ Los controladores REST están en el paquete `controllers.api` y usan la ruta bas
 | Método | Endpoint | Descripción |
 |---|---|---|
 | POST | `/api/v1/festivales` | Qué hace el endpoint |
-| GET | `/api/v1/recurso` | Qué hace el endpoint |
+| GET | `/api/v1/festivales` | Qué hace el endpoint |
 ### Pull Requests
 
 | Responsable | Controlador | Endpoints | Pull Request |
