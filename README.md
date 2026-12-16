@@ -139,11 +139,17 @@ Los controladores REST están en el paquete `controllers.api` y usan la ruta bas
 |---|---|---|
 | POST | `/api/v1/festivales` | Crea un festival y se genera sus costos por defecto |
 | GET | `/api/v1/festivales` | Filtra festivales por temporada, activo y fecha de inicio |
+
+### Detalle por responsable (Lautaro Leiva)
+| Método | Endpoint | Descripción |
+|---|---|---|
+| POST | `/api/v1/pedidos` | Registra un pedido con sus detalles en la unidad del cajero autenticado y devuelve el ID del pedido creado. |
+| GET | `/api/v1/pedidos` | Consulta los pedidos de una unidad del responsable autenticado. Filtra por unidad de venta, rango de fechas y total mínimo opcional. |
 ### Pull Requests
 
 | Responsable | Controlador | Endpoints | Pull Request |
 |---|---|---|---|
 | Tamara Camino | `FestivalRestController` | POST y GET `/api/v1/festivales` | [PR #]()|
-
+| Lautaro Leiva | `PedidoRestController` | POST y GET `/api/v1/pedidos` | [PR #35]()|
 
   
