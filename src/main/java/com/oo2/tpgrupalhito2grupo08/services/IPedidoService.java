@@ -27,4 +27,6 @@ public interface IPedidoService {
     List<PlatoDTO> traerPlatosDelCajero(String username);
 
     List<PedidoDTO> pedidosPorUnidadYFecha(Long idUnidadDeVenta, LocalDate fechaOperativa);
+
+    List<PedidoDTO> pedidosPorUnidadEntreFechasYTotalMinimo(Long idUnidadDeVenta, LocalDate fechaDesde, LocalDate fechaHasta, double totalMinimo, String username);
 }

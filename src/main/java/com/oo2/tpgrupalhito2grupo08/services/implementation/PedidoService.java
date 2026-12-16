@@ -4,6 +4,7 @@ import com.oo2.tpgrupalhito2grupo08.dtos.AltaPedidoDTO;
 import com.oo2.tpgrupalhito2grupo08.dtos.PedidoDTO;
 import com.oo2.tpgrupalhito2grupo08.dtos.PlatoDTO;
 import com.oo2.tpgrupalhito2grupo08.entities.*;
+import com.oo2.tpgrupalhito2grupo08.exceptions.*;
 import com.oo2.tpgrupalhito2grupo08.repositories.ICierreCajaRepository;
 import com.oo2.tpgrupalhito2grupo08.repositories.IPedidoRepository;
 import com.oo2.tpgrupalhito2grupo08.repositories.IPersonalRepository;
@@ -68,7 +69,7 @@ public class PedidoService implements IPedidoService {
     }
 
 
-    @Transactional
+    @Transactional(readOnly = true)
     @Override
     public List<PedidoDTO> pedidosPorUnidadYFecha(Long idUnidadDeVenta, LocalDate fechaOperativa) {
         List<PedidoDTO> resultado = new ArrayList<>();
@@ -79,6 +80,27 @@ public class PedidoService implements IPedidoService {
             PedidoDTO dto = modelMapper.map(pedido, PedidoDTO.class);
             dto.setTotal(pedido.calcularTotal());
             resultado.add(dto);
+        }
+        return resultado;
+    }
+
+
+    @Transactional(readOnly = true)
+    @Override
+    public List<PedidoDTO> pedidosPorUnidadEntreFechasYTotalMinimo(Long idUnidadDeVenta, LocalDate fechaDesde, LocalDate fechaHasta, double totalMinimo ,String username) {
+        List<PedidoDTO> resultado = new ArrayList<>();
+
+        if(fechaDesde.isAfter(fechaHasta)){
+            throw  new FechasInvalidasException("Fechas no validas");
+        }
+        for(Pedido pedido : pedidoRepository.pedidosPorUnidadEntreFechas(idUnidadDeVenta, fechaDesde, fechaHasta, username)){
+            PedidoDTO dto = modelMapper.map(pedido, PedidoDTO.class);
+            dto.setTotal(pedido.calcularTotal());
+            if(dto.getTotal()>=totalMinimo){
+                resultado.add(dto);
+            }else if(totalMinimo==0){
+                resultado.add(dto);
+            }
         }
         return resultado;
     }
@@ -109,7 +131,7 @@ public class PedidoService implements IPedidoService {
                 unidadDeVenta.getIdUnidadDeVenta(),
                 fechaOperacion)) {
 
-            throw new IllegalArgumentException(
+            throw new CajaCerradaException(
                     "La caja de esta unidad ya está cerrada"
             );
         }
@@ -126,13 +148,13 @@ public class PedidoService implements IPedidoService {
             Plato plato = obtenerPlato(detalleDTO.getIdPlato());
             if (!plato.getUnidadDeVenta().getIdUnidadDeVenta()
                     .equals(unidadDeVenta.getIdUnidadDeVenta())) {
-                throw new IllegalArgumentException(
+                throw new PlatoInvalidoException(
                         "El plato no pertenece a la unidad del cajero"
                 );
             }
             if (detalleDTO.getCantidad() == null
                     || detalleDTO.getCantidad() <= 0) {
-                throw new IllegalArgumentException(
+                throw new CantidadInvalidaException(
                         "La cantidad debe ser mayor que cero"
                 );
             }
