@@ -14,6 +14,7 @@ import org.springframework.security.config.annotation.web.configurers.CsrfConfig
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -30,8 +31,11 @@ public class SecurityConfiguration {
         return http
                 .cors(AbstractHttpConfigurer::disable)
                 .csrf(CsrfConfigurer::spa)
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/v1/festivales/**"))
                 .authorizeHttpRequests(auth -> {
-                    auth.requestMatchers("/", "/error", "/css/**", "/imgs/**", "/js/**", "/vendor/**", "/registro/**").permitAll();
+                    auth.requestMatchers("/", "/error", "/css/**", "/imgs/**", "/js/**", "/vendor/**", "/registro/**",
+                            "/api/v1/festivales/**",
+                            "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll();
                     auth.anyRequest().authenticated();
                 })
                 .formLogin(login -> {
@@ -39,7 +43,14 @@ public class SecurityConfiguration {
                     login.loginProcessingUrl("/loginprocess");
                     login.usernameParameter("username");
                     login.passwordParameter("password");
-                    login.defaultSuccessUrl("/loginsuccess");
+                    login.successHandler((request, response, authentication) -> {
+                        String destino = request.getParameter("destino");
+                        if ("swagger".equals(destino)) {
+                            response.sendRedirect("/swagger-ui.html");
+                        } else {
+                            response.sendRedirect("/loginsuccess");
+                        }
+                    });
                     login.permitAll();
                 })
                 .logout(logout -> {
@@ -61,7 +72,6 @@ public class SecurityConfiguration {
         provider.setPasswordEncoder(passwordEncoder);
         return provider;
     }
-
 
     @Bean
     static PasswordEncoder passwordEncoder() {
