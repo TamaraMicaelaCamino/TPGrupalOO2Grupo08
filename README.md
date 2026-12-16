@@ -137,8 +137,8 @@ Los controladores REST están en el paquete `controllers.api` y usan la ruta bas
 ### Detalle por responsable (Tamara Camino)
 | Método | Endpoint | Descripción |
 |---|---|---|
-| POST | `/api/v1/festivales` | Qué hace el endpoint |
-| GET | `/api/v1/festivales` | Qué hace el endpoint |
+| POST | `/api/v1/festivales` | Crea un festival y se genera sus costos por defecto |
+| GET | `/api/v1/festivales` | Filtra festivales por temporada, activo y fecha de inicio |
 ### Pull Requests
 
 | Responsable | Controlador | Endpoints | Pull Request |
