@@ -1,7 +1,5 @@
 package com.oo2.tpgrupalhito2grupo08.entities;
-
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Positive;
 import lombok.*;
 
 @Entity
