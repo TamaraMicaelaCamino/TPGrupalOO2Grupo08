@@ -3,6 +3,7 @@ package com.oo2.tpgrupalhito2grupo08.services.implementation;
 import com.oo2.tpgrupalhito2grupo08.dtos.PlatoDTO;
 import com.oo2.tpgrupalhito2grupo08.entities.Plato;
 import com.oo2.tpgrupalhito2grupo08.entities.UnidadDeVenta;
+import com.oo2.tpgrupalhito2grupo08.exceptions.PlatoInexistenteException;
 import com.oo2.tpgrupalhito2grupo08.repositories.IPlatoRepository;
 import com.oo2.tpgrupalhito2grupo08.services.IPlatoService;
 import org.modelmapper.ModelMapper;
@@ -27,7 +28,7 @@ public class PlatoService implements IPlatoService {
     public Plato buscarPorId(Long idPlato){
         return platoRepository.findById(idPlato)
                 .orElseThrow(
-                        ()-> new IllegalArgumentException("error, id erroneo"));
+                        ()-> new PlatoInexistenteException("error, id erroneo"));
     }
 
     @Override

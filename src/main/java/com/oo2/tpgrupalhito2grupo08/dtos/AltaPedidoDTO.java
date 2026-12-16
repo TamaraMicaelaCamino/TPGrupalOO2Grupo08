@@ -3,6 +3,7 @@ package com.oo2.tpgrupalhito2grupo08.dtos;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -14,8 +15,8 @@ import java.util.List;
 @NoArgsConstructor
 public class AltaPedidoDTO {
 
-    @Valid
+
     @NotEmpty(message = "El pedido debe tener al menos un plato")
-    private List<AltaDetallePedidoDTO> detalles = new ArrayList<>();
+    private List<@NotNull @Valid AltaDetallePedidoDTO> detalles = new ArrayList<>();
 
 }

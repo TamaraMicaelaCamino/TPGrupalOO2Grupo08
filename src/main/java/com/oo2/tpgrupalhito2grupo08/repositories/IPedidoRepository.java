@@ -38,6 +38,16 @@ public interface IPedidoRepository extends JpaRepository<Pedido, Long> {
     List<Pedido> pedidosPorUnidadYFecha(@Param("idUnidadDeVenta")Long idUnidadDeVenta,
                                                    @Param("fecha") LocalDate fecha);
 
+    @Query("""
+    SELECT p
+    FROM Pedido p
+    JOIN p.unidadDeVenta u
+    WHERE u.idUnidadDeVenta = :idUnidadDeVenta AND p.fechaTransaccion >= :fechaDesde AND p.fechaTransaccion <= :fechaHasta AND u.responsable.username = :username
+    """)
+    List<Pedido> pedidosPorUnidadEntreFechas(@Param("idUnidadDeVenta") Long idUnidadDeVenta,
+                                             @Param("fechaDesde") LocalDate fechaDesde,
+                                             @Param("fechaHasta") LocalDate fechaHasta,
+                                             @Param("username") String username);
 
     @Query("""
     SELECT p
