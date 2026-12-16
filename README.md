@@ -128,9 +128,9 @@ http://localhost:8080
 
 # ApiRest (Hito 3)
 
- La API REST está documentada con Swagger. Con la aplicación levantada se accede en:
-- **Directo, sin login:** `http://localhost:8080/swagger-ui.html`
-- **Con login y luego redirección a Swagger:** `http://localhost:8080/login?destino=swagger`
+La API REST está documentada con Swagger. Con la aplicación levantada se accede en:
+- **Directo, sin login:** [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+- **Con login y luego redirección a Swagger:** [http://localhost:8080/login?destino=swagger](http://localhost:8080/login?destino=swagger)
 
 > Nota: `/api/v1/festivales/**` y las rutas de Swagger están liberadas (sin login). El resto del sitio sigue pidiendo inicio de sesión.
  
