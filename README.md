@@ -127,10 +127,12 @@ http://localhost:8080
   [PR #33](https://github.com/TamaraMicaelaCamino/TPGrupalOO2Grupo08/pull/33)
 
 # ApiRest (Hito 3)
- 
+
 La API REST está documentada con Swagger. Con la aplicación levantada se accede en:
- 
-`http://localhost:8080/swagger-ui/index.html`
+- **Directo, sin login:** [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+- **Con login y luego redirección a Swagger:** [http://localhost:8080/login?destino=swagger](http://localhost:8080/login?destino=swagger)
+
+> Nota: `/api/v1/festivales/**` y las rutas de Swagger están liberadas (sin login). El resto del sitio sigue pidiendo inicio de sesión.
  
 Los controladores REST están en el paquete `controllers.api` y usan la ruta base `/api/v1`.
 
