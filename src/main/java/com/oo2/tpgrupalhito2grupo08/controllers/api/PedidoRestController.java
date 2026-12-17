@@ -27,7 +27,7 @@ import java.util.Map;
 
 public class PedidoRestController {
 
-    private PedidoService pedidoService;
+    private final PedidoService pedidoService;
 
     public PedidoRestController(PedidoService pedidoService){
         this.pedidoService=pedidoService;
