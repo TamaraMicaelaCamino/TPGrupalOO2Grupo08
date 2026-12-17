@@ -4,7 +4,7 @@ import com.oo2.tpgrupalhito2grupo08.controllers.api.PedidoRestController;
 import com.oo2.tpgrupalhito2grupo08.exceptions.*;
 import java.util.Objects;
 import org.springframework.context.MessageSourceResolvable;
-import org.springframework.web.method.annotation.HandlerMethodValidationException;;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
