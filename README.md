@@ -152,6 +152,6 @@ Los controladores REST están en el paquete `controllers.api` y usan la ruta bas
 | Responsable | Controlador | Endpoints | Pull Request |
 |---|---|---|---|
 | Tamara Camino | `FestivalRestController` | POST y GET `/api/v1/festivales` | [PR #36](https://github.com/TamaraMicaelaCamino/TPGrupalOO2Grupo08/pull/36)|
-| Lautaro Leiva | `PedidoRestController` | POST y GET `/api/v1/pedidos` | [PR #35](https://github.com/TamaraMicaelaCamino/TPGrupalOO2Grupo08/pull/35) fixes([PR #37](https://github.com/TamaraMicaelaCamino/TPGrupalOO2Grupo08/pull/37) [PR #38](https://github.com/TamaraMicaelaCamino/TPGrupalOO2Grupo08/pull/38))|
+| Lautaro Leiva | `PedidoRestController` | POST y GET `/api/v1/pedidos` | [PR #35](https://github.com/TamaraMicaelaCamino/TPGrupalOO2Grupo08/pull/35) fixes([PR #37](https://github.com/TamaraMicaelaCamino/TPGrupalOO2Grupo08/pull/37) [PR #38](https://github.com/TamaraMicaelaCamino/TPGrupalOO2Grupo08/pull/38) [PR #39](https://github.com/TamaraMicaelaCamino/TPGrupalOO2Grupo08/pull/39))|
 
   
