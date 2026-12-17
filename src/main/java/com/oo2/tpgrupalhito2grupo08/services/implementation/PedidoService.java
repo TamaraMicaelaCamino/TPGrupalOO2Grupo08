@@ -5,10 +5,7 @@ import com.oo2.tpgrupalhito2grupo08.dtos.PedidoDTO;
 import com.oo2.tpgrupalhito2grupo08.dtos.PlatoDTO;
 import com.oo2.tpgrupalhito2grupo08.entities.*;
 import com.oo2.tpgrupalhito2grupo08.exceptions.*;
-import com.oo2.tpgrupalhito2grupo08.repositories.ICierreCajaRepository;
-import com.oo2.tpgrupalhito2grupo08.repositories.IPedidoRepository;
-import com.oo2.tpgrupalhito2grupo08.repositories.IPersonalRepository;
-import com.oo2.tpgrupalhito2grupo08.repositories.IPlatoRepository;
+import com.oo2.tpgrupalhito2grupo08.repositories.*;
 import com.oo2.tpgrupalhito2grupo08.services.IPedidoService;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
@@ -28,16 +25,18 @@ public class PedidoService implements IPedidoService {
     private final ModelMapper modelMapper;
     private final IPersonalRepository personalRepository;
     private final ICierreCajaRepository cierreCajaRepository;
+    private final IUnidadDeVentaRepository unidadDeVentaRepository;
     private final PlatoService platoService;
     public PedidoService(
             IPedidoRepository pedidoRepository,
             ModelMapper modelMapper,
-            IPersonalRepository personalRepository, ICierreCajaRepository cierreCajaRepository, PlatoService platoService) {
+            IPersonalRepository personalRepository, ICierreCajaRepository cierreCajaRepository, IUnidadDeVentaRepository unidadDeVentaRepository, PlatoService platoService) {
 
         this.pedidoRepository = pedidoRepository;
         this.modelMapper = modelMapper;
         this.personalRepository = personalRepository;
         this.cierreCajaRepository = cierreCajaRepository;
+        this.unidadDeVentaRepository = unidadDeVentaRepository;
         this.platoService = platoService;
     }
 
@@ -93,6 +92,13 @@ public class PedidoService implements IPedidoService {
         if(fechaDesde.isAfter(fechaHasta)){
             throw  new FechasInvalidasException("Fechas no validas");
         }
+        UnidadDeVenta unidad = unidadDeVentaRepository.findById(idUnidadDeVenta)
+                .orElseThrow(() -> new UnidadNoEncontradaException("Unidad de venta no encontrada"));
+
+        if (!username.equals(unidad.getResponsable().getUsername())) {
+            throw new UnidadNoAutorizadaException("La unidad de venta pertenece a otro responsable");
+        }
+
         for(Pedido pedido : pedidoRepository.pedidosPorUnidadEntreFechas(idUnidadDeVenta, fechaDesde, fechaHasta, username)){
             PedidoDTO dto = modelMapper.map(pedido, PedidoDTO.class);
             dto.setTotal(pedido.calcularTotal());
