@@ -15,8 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 public class AltaPedidoDTO {
 
-
     @NotEmpty(message = "El pedido debe tener al menos un plato")
-    private List<@NotNull @Valid AltaDetallePedidoDTO> detalles = new ArrayList<>();
-
+    private List<@NotNull(message = "Cada detalle del pedido es obligatorio") @Valid AltaDetallePedidoDTO>
+            detalles = new ArrayList<>();
 }
