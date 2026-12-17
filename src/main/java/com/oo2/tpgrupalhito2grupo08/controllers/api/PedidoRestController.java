@@ -40,16 +40,20 @@ public class PedidoRestController {
     @ApiResponses({
             @ApiResponse(
                     responseCode = "200",
-                    description = "Consulta exitosa. Devuelve [] si la unidad no tiene pedidos.",
+                    description ="Consulta exitosa. Devuelve [] si la unidad no tiene pedidos",
                     content = @Content(mediaType = "application/json")),
             @ApiResponse(
                     responseCode = "400",
-                    description = "Error, id de unidad invalido o fechas invalidas",
+                    description = "Id de unidad invalido o fechas invalidas",
                     content = @Content(mediaType = "application/json")),
             @ApiResponse(
                     responseCode = "403",
-                    description = "El usuario autenticado debe tener el rol RESPONSABLE.",
-                    content = @Content(mediaType = "application/json"))
+                    description = "El usuario autenticado debe tener el rol RESPONSABLE",
+                    content = @Content(mediaType = "application/json")),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "Se requiere iniciar sesión"
+            )
     })    @GetMapping
     @PreAuthorize("hasRole('RESPONSABLE')")
     public List<PedidoDTO> pedidosPorUnidadEntreFechasYTotalMinimo(@RequestParam("idUnidadDeVenta") Long idUnidadDeVenta,
@@ -102,12 +106,45 @@ public class PedidoRestController {
                     content = @Content(mediaType = "application/json")),
             @ApiResponse(
                     responseCode = "400",
-                    description = "Error, Datos de entrada inválidos",
-                    content = @Content(mediaType = "application/json")),
+                    description = "Datos del pedido inválidos",
+                    content = @Content(
+                            mediaType = "application/json",
+                            examples = {
+                                    @ExampleObject(
+                                            name = "JSON inválido",
+                                            value = "{\"mensaje\":\"El formato del JSON enviado no es válido\"}"
+                                    ),
+                                    @ExampleObject(
+                                            name = "Plato inexistente",
+                                            value = "{\"mensaje\":\"error, id erroneo\"}"
+                                    ),
+                                    @ExampleObject(
+                                            name = "Plato de otra unidad",
+                                            value = "{\"mensaje\":\"El plato no pertenece a la unidad del cajero\"}"
+                                    ),
+                                    @ExampleObject(
+                                            name = "Cantidad inválida",
+                                            value = "{\"mensaje\":\"La cantidad debe ser mayor que cero\"}"
+                                    ),
+                                    @ExampleObject(
+                                            name = "Detalle nulo",
+                                            value = "{\"mensaje\":\"Cada detalle del pedido es obligatorio\"}"
+                                    )
+                            }
+                    )
+            ),
             @ApiResponse(
                     responseCode = "409",
                     description = "Error, Caja cerrada",
-                    content = @Content(mediaType = "application/json"))
+                    content = @Content(mediaType = "application/json")),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "Se requiere iniciar sesión",
+                    content = @Content(mediaType = "application/json")),
+            @ApiResponse(
+                  responseCode = "403",
+                  description = "El usuario autenticado debe tener el rol CAJERO",
+                  content = @Content(mediaType = "application/json")),
     })
     @PostMapping
     @PreAuthorize("hasRole('EMPLEADO')")
