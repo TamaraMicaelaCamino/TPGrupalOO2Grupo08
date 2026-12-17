@@ -2,9 +2,6 @@ package com.oo2.tpgrupalhito2grupo08.controllers.api;
 
 import com.oo2.tpgrupalhito2grupo08.dtos.AltaPedidoDTO;
 import com.oo2.tpgrupalhito2grupo08.dtos.PedidoDTO;
-import com.oo2.tpgrupalhito2grupo08.entities.Pedido;
-import com.oo2.tpgrupalhito2grupo08.exceptions.CajaCerradaException;
-import com.oo2.tpgrupalhito2grupo08.exceptions.FechasInvalidasException;
 import com.oo2.tpgrupalhito2grupo08.services.implementation.PedidoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -14,7 +11,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
-import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -38,8 +34,9 @@ public class PedidoRestController {
     }
 
 
-    @Operation(summary = "Buscar un pedidos por unidad y entre fechas",
-               description = "En caso de no ingresar total minimo, solo se cumplen los demás filtros")
+    @Operation(tags = "Pedidos",
+            summary = "Solo responsable | Consultar pedidos",
+            description = "Requiere el rol RESPONSABLE. Filtra por unidad propia, rango de fechas y total mínimo opcional.")
     @ApiResponses({
             @ApiResponse(
                     responseCode = "200",
@@ -66,7 +63,9 @@ public class PedidoRestController {
     }
 
     @Operation(
-            summary = "Registrar un pedido", description = "Requiere autenticacion de CAJERO",
+            tags = "Pedidos",
+            summary = "Solo cajero | Registrar pedido",
+            description = "Requiere el rol EMPLEADO. Ingrese los platos y sus cantidades.",
             requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
                     content = @Content(schema = @Schema(implementation = AltaPedidoDTO.class),
                     examples =  {
