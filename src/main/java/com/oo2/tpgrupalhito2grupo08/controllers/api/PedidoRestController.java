@@ -44,17 +44,60 @@ public class PedidoRestController {
                     content = @Content(mediaType = "application/json")),
             @ApiResponse(
                     responseCode = "400",
-                    description = "Id de unidad invalido o fechas invalidas",
-                    content = @Content(mediaType = "application/json")),
+                    description = "Parámetros de búsqueda inválidos o incompletos",
+                    content = @Content(
+                            mediaType = "application/json",
+                            examples = {
+                                    @ExampleObject(
+                                            name = "Falta fechaDesde",
+                                            value = "{\"mensaje\":\"Falta el parámetro fechaDesde\"}"
+                                    ),
+                                    @ExampleObject(
+                                            name = "ID no numérico",
+                                            value = "{\"mensaje\":\"El ID de la unidad de venta debe ser un número entero\"}"
+                                    ),
+                                    @ExampleObject(
+                                            name = "Fecha inválida",
+                                            value = "{\"mensaje\":\"Las fechas deben ser válidas y tener formato AAAA-MM-DD\"}"
+                                    ),
+                                    @ExampleObject(
+                                            name = "Total mínimo no numérico",
+                                            value = "{\"mensaje\":\"El total mínimo debe ser un número\"}"
+                                    ),
+                                    @ExampleObject(
+                                            name = "Rango invertido",
+                                            value = "{\"mensaje\":\"Fechas no validas\"}"
+                                    )
+                            }
+                    )
+            ),
             @ApiResponse(
                     responseCode = "403",
-                    description = "El usuario autenticado debe tener el rol RESPONSABLE",
-                    content = @Content(mediaType = "application/json")),
+                    description = "Se requiere el rol RESPONSABLE y acceso a la unidad solicitada",
+                    content = @Content(
+                            mediaType = "application/json",
+                            examples = @ExampleObject(
+                                    name = "Unidad de otro responsable",
+                                    value = "{\"mensaje\":\"La unidad de venta pertenece a otro responsable\"}"
+                            )
+                    )
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "La unidad de venta no existe",
+                    content = @Content(
+                            mediaType = "application/json",
+                            examples = @ExampleObject(
+                                    value = "{\"mensaje\":\"Unidad de venta no encontrada\"}"
+                            )
+                    )
+            ),
             @ApiResponse(
                     responseCode = "401",
                     description = "Se requiere iniciar sesión"
             )
-    })    @GetMapping
+    })
+    @GetMapping
     @PreAuthorize("hasRole('RESPONSABLE')")
     public List<PedidoDTO> pedidosPorUnidadEntreFechasYTotalMinimo(@RequestParam("idUnidadDeVenta") Long idUnidadDeVenta,
                                                             @RequestParam("fechaDesde")
